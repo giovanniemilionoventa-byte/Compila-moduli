@@ -7,23 +7,28 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['fonts/*.ttf', 'ocr/*.traineddata'],
+      includeAssets: ['fonts/*.ttf', 'icons/*.png'],
       manifest: {
         name: 'ModuliZero',
         short_name: 'ModuliZero',
         description: 'Compila moduli italiani offline, privato, cifrato',
+        lang: 'it',
         theme_color: '#1a1a2e',
         background_color: '#1a1a2e',
         display: 'standalone',
         orientation: 'portrait',
+        start_url: '/',
+        scope: '/',
         icons: [
-          { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icons/pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icons/pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icons/pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,ttf,traineddata}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,ttf}'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+        navigateFallback: '/index.html',
       },
     }),
   ],
@@ -32,5 +37,8 @@ export default defineConfig({
   },
   build: {
     target: 'es2022',
+  },
+  server: {
+    host: true,
   },
 })
